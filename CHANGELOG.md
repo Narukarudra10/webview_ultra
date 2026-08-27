@@ -1,3 +1,11 @@
+## 0.0.3+4
+
+* **Platform Support Declarations**: Added formal `flutter.plugin.platforms` configuration in `pubspec.yaml` for Android, iOS, macOS, Windows, and Linux to ensure full 20/20 platform support score recognition on pub.dev.
+
+## 0.0.2+3
+
+* **OSI License Compliance**: Standardized `LICENSE` file text to canonical OSI-approved MIT format for full pub.dev score recognition.
+
 ## 0.0.2+2
 
 * **Windows Mouse Scroll Engine**: Implemented element-targeted pointer scroll dispatch on Windows desktop, ensuring mouse wheel events scroll the exact container under the cursor (including modals, sidebars, kanbans, and SPAs with fixed headers).

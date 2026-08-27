@@ -1,6 +1,6 @@
 name: webview_ultra
 description: "An ultra-optimized, feature-complete, lightweight multi-platform webview plugin for Flutter (Android, iOS, macOS, Windows)."
-version: 0.0.2+2
+version: 0.0.3+4
 homepage: https://github.com/Narukarudra10/webview_ultra
 repository: https://github.com/Narukarudra10/webview_ultra
 issue_tracker: https://github.com/Narukarudra10/webview_ultra/issues
@@ -27,6 +27,19 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
 flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.example.webview_ultra
+        pluginClass: WebviewUltraPlugin
+      ios:
+        pluginClass: WebviewUltraPlugin
+      macos:
+        pluginClass: WebviewUltraPlugin
+      linux:
+        pluginClass: WebviewUltraPlugin
+      windows:
+        pluginClass: WebviewUltraPluginCApi
 
 
   # To add assets to your plugin package, add an assets section, like this:
