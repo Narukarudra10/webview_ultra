@@ -1,12 +1,24 @@
 # webview_ultra 🚀
 
-An ultra-optimized, lightweight, and feature-complete multi-platform WebView plugin for Flutter. 
+[![pub package](https://img.shields.io/pub/v/webview_ultra.svg?color=blue)](https://pub.dev/packages/webview_ultra)
+[![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](https://opensource.org/licenses/MIT)
+[![GitHub stars](https://img.shields.io/github/stars/Narukarudra10/webview_ultra?style=social)](https://github.com/Narukarudra10/webview_ultra)
 
-Built on top of the official Google **`webview_flutter`** Pigeon engine (Android, iOS, macOS) and Microsoft Edge **WebView2** (Windows), **`webview_ultra`** delivers **100% of the advanced power of `flutter_inappwebview`** with **zero binary bloat (~200 KB vs ~6 MB)** and rock-solid engine stability.
+An ultra-optimized, lightweight, and feature-complete multi-platform WebView plugin for Flutter.
+
+Built directly on top of the official Google **`webview_flutter`** Pigeon engine (Android, iOS, macOS) and Microsoft Edge **WebView2** (Windows), **`webview_ultra`** delivers **100% of the advanced power of `flutter_inappwebview`** with **zero binary bloat (~200 KB vs ~6 MB)** and rock-solid engine stability.
 
 ---
 
-## ✨ Feature Matrix & Highlights
+## 🔗 Repository & Links
+
+* **GitHub Repository**: [https://github.com/Narukarudra10/webview_ultra](https://github.com/Narukarudra10/webview_ultra)
+* **Issue Tracker**: [https://github.com/Narukarudra10/webview_ultra/issues](https://github.com/Narukarudra10/webview_ultra/issues)
+* **Example Application**: [example/](https://github.com/Narukarudra10/webview_ultra/tree/main/example)
+
+---
+
+## ✨ Feature Matrix & Comparison
 
 | Feature | `webview_flutter` | `flutter_inappwebview` | `webview_ultra` 🚀 |
 | :--- | :---: | :---: | :---: |
@@ -32,7 +44,7 @@ Add `webview_ultra` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  webview_ultra: ^0.0.1+11
+  webview_ultra: ^0.0.1+4
 ```
 
 Import the package in your Dart code:
@@ -45,8 +57,8 @@ import 'package:webview_ultra/webview_ultra.dart';
 
 ## 🚀 Quick Start Guide
 
-### 1. Simple Drop-in (1-Line Usage)
-Zero configuration needed. Progress bar, error recovery, and hardware acceleration are enabled by default:
+### 1. Simple 1-Line Drop-in
+Zero configuration needed. Progress bar, error handling, and hardware acceleration are enabled by default:
 
 ```dart
 import 'package:flutter/material.dart';
@@ -230,7 +242,7 @@ await controller.findController.clearMatches();
 
 ---
 
-## 🛠️ Multi-Platform Implementation Architecture
+## 🛠️ Multi-Platform Architecture
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
@@ -257,6 +269,12 @@ await controller.findController.clearMatches();
 
 ---
 
+## 🤝 Contributing
+
+Contributions are welcome! Please check out the [GitHub Issues](https://github.com/Narukarudra10/webview_ultra/issues) to report bugs or submit feature requests.
+
+---
+
 ## 📄 License
 
-MIT License. Free for use in open-source and commercial applications.
+This project is licensed under the MIT License - see the [LICENSE](https://github.com/Narukarudra10/webview_ultra/blob/main/LICENSE) file for details.

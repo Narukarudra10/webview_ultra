@@ -1,7 +1,9 @@
 name: webview_ultra
 description: "An ultra-optimized, feature-complete, lightweight multi-platform webview plugin for Flutter (Android, iOS, macOS, Windows)."
-version: 0.0.1+3
-publish_to: 'none'
+version: 0.0.1+4
+homepage: https://github.com/Narukarudra10/webview_ultra
+repository: https://github.com/Narukarudra10/webview_ultra
+issue_tracker: https://github.com/Narukarudra10/webview_ultra/issues
 
 environment:
   sdk: ^3.12.0
