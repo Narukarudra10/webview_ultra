@@ -1,0 +1,33 @@
+name: webview_ultra_web
+description: Web implementation of the webview_ultra plugin using HTML iframe and JS postMessage.
+version: 0.0.1
+publish_to: 'none'
+
+homepage: https://github.com/example/webview_ultra
+
+environment:
+  sdk: ^3.0.0
+  flutter: ">=3.3.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
+  web: ^1.0.0
+  plugin_platform_interface: ^2.1.8
+  webview_ultra_platform_interface:
+    path: ../webview_ultra_platform_interface
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  plugin:
+    implements: webview_ultra
+    platforms:
+      web:
+        pluginClass: WebviewUltraWeb
+        fileName: webview_ultra_web.dart

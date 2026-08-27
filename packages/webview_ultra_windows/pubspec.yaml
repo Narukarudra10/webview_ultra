@@ -1,0 +1,29 @@
+name: webview_ultra_windows
+description: Windows implementation stub of the webview_ultra plugin.
+version: 0.0.1
+publish_to: 'none'
+
+homepage: https://github.com/example/webview_ultra
+
+environment:
+  sdk: ^3.0.0
+  flutter: ">=3.3.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  plugin_platform_interface: ^2.1.8
+  webview_ultra_platform_interface:
+    path: ../webview_ultra_platform_interface
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  plugin:
+    implements: webview_ultra
+    platforms:
+      windows:
+        pluginClass: WebviewUltraWindowsPlugin
