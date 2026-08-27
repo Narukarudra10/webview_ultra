@@ -44,7 +44,7 @@ Add `webview_ultra` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  webview_ultra: ^0.0.5+9
+  webview_ultra: ^0.0.2+2
 ```
 
 Import the package in your Dart code:
