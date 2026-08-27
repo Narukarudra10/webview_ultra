@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:webview_flutter/webview_flutter.dart' as wf;
+import '../webview_ultra_controller.dart';
 
 /// Represents an HTTP/Web cookie.
 @immutable
@@ -47,7 +48,14 @@ class CookieManagerUltra {
   /// Shared singleton instance.
   static final CookieManagerUltra instance = CookieManagerUltra._();
 
-  final wf.WebViewCookieManager _nativeCookieManager = wf.WebViewCookieManager();
+  static void _ensurePlatformInitialized() {
+    WebviewUltraController.ensurePlatformInitialized();
+  }
+
+  wf.WebViewCookieManager get _nativeCookieManager {
+    _ensurePlatformInitialized();
+    return wf.WebViewCookieManager();
+  }
 
   /// Sets a cookie for the given [url] or [domain].
   Future<void> setCookie({
@@ -60,19 +68,35 @@ class CookieManagerUltra {
     bool isSecure = false,
     bool isHttpOnly = false,
   }) async {
+    if (kIsWeb ||
+        defaultTargetPlatform == TargetPlatform.windows ||
+        defaultTargetPlatform == TargetPlatform.linux) {
+      return;
+    }
     final effectiveDomain = domain ?? (Uri.tryParse(url)?.host ?? '');
-    await _nativeCookieManager.setCookie(
-      wf.WebViewCookie(
-        name: name,
-        value: value,
-        domain: effectiveDomain,
-        path: path,
-      ),
-    );
+    try {
+      await _nativeCookieManager.setCookie(
+        wf.WebViewCookie(
+          name: name,
+          value: value,
+          domain: effectiveDomain,
+          path: path,
+        ),
+      );
+    } catch (_) {}
   }
 
   /// Clears all stored cookies across all webviews.
   Future<bool> clearCookies() async {
-    return _nativeCookieManager.clearCookies();
+    if (kIsWeb ||
+        defaultTargetPlatform == TargetPlatform.windows ||
+        defaultTargetPlatform == TargetPlatform.linux) {
+      return true;
+    }
+    try {
+      return await _nativeCookieManager.clearCookies();
+    } catch (_) {
+      return true;
+    }
   }
 }

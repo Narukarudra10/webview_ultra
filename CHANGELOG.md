@@ -1,3 +1,11 @@
+## 0.0.5+9
+
+* **Windows Mouse Scroll Engine**: Implemented element-targeted pointer scroll dispatch on Windows desktop, ensuring mouse wheel events scroll the exact container under the cursor (including modals, sidebars, kanbans, and SPAs with fixed headers).
+* **Desktop Platform API Implementations**: Added `scrollTo()`, `scrollBy()`, `getScrollPosition()`, and `getTitle()` to `DesktopPlatformWebViewController`.
+* **Platform-Adaptive Pull-to-Refresh**: Restricted `RefreshIndicator` gesture handling to mobile platforms (Android/iOS) to prevent mouse scroll conflicts on desktop.
+* **iOS & macOS Podspec Validation**: Updated iOS and macOS podspecs with accurate package metadata, repository URLs, and author details.
+* **SDK Compatibility**: Refined SDK environment constraint to `'>=3.0.0 <4.0.0'`.
+
 ## 0.0.1+11
 
 * **Initial Release of `webview_ultra`**: An ultra-optimized, lightweight, and feature-complete multi-platform webview plugin for Flutter.

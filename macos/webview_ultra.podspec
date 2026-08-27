@@ -5,13 +5,13 @@
 Pod::Spec.new do |s|
   s.name             = 'webview_ultra'
   s.version          = '0.0.1'
-  s.summary          = 'A new Flutter plugin project.'
+  s.summary          = 'An ultra-optimized multi-platform webview plugin for Flutter.'
   s.description      = <<-DESC
-A new Flutter plugin project.
+An ultra-optimized, feature-complete, lightweight multi-platform webview plugin for Flutter.
                        DESC
-  s.homepage         = 'http://example.com'
+  s.homepage         = 'https://github.com/Narukarudra10/webview_ultra'
   s.license          = { :file => '../LICENSE' }
-  s.author           = { 'Your Company' => 'email@example.com' }
+  s.author           = { 'Rudra Naruka' => 'narukarudra10@gmail.com' }
 
   s.source           = { :path => '.' }
   s.source_files = 'webview_ultra/Sources/webview_ultra/**/*'

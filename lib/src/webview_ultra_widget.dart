@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart' as wf;
 
@@ -9,6 +10,11 @@ import 'webview_ultra_controller.dart';
 
 /// The primary widget for embedding a high-performance, feature-complete WebView in Flutter.
 class WebviewUltra extends StatefulWidget {
+  /// Ensures the underlying WebViewPlatform instance is registered before use.
+  static void ensureInitialized() {
+    WebviewUltraController.ensurePlatformInitialized();
+  }
+
   /// Constructs a [WebviewUltra] widget.
   const WebviewUltra({
     super.key,
@@ -142,7 +148,11 @@ class _WebviewUltraState extends State<WebviewUltra> {
   Widget build(BuildContext context) {
     Widget content = _buildWebViewCore();
 
-    if (widget.pullToRefresh) {
+    final isMobile = !kIsWeb &&
+        (defaultTargetPlatform == TargetPlatform.android ||
+            defaultTargetPlatform == TargetPlatform.iOS);
+
+    if (widget.pullToRefresh && isMobile) {
       content = RefreshIndicator(
         onRefresh: () async {
           await _effectiveController.reload();

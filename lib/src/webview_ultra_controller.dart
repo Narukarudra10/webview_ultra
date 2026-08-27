@@ -7,6 +7,7 @@ import 'package:webview_flutter_android/webview_flutter_android.dart' as wfa;
 import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart' as wfw;
 
 import 'content_blocker/content_blocker.dart';
+import 'desktop/desktop_webview_platform.dart';
 import 'scripts/javascript_bridge.dart';
 import 'scripts/user_script.dart';
 import 'types/models.dart';
@@ -140,7 +141,27 @@ class WebviewUltraController extends ChangeNotifier {
   /// Whether navigating forward is available.
   bool get canGoForward => historyNotifier.value.canGoForward;
 
+  /// Ensures the underlying WebViewPlatform instance is registered before use.
+  static void ensurePlatformInitialized() {
+    if (wf.WebViewPlatform.instance == null) {
+      if (!kIsWeb) {
+        if (defaultTargetPlatform == TargetPlatform.android) {
+          wfa.AndroidWebViewPlatform.registerWith();
+        } else if (defaultTargetPlatform == TargetPlatform.iOS ||
+            defaultTargetPlatform == TargetPlatform.macOS) {
+          wfw.WebKitWebViewPlatform.registerWith();
+        } else {
+          DesktopWebViewPlatform.registerWith();
+        }
+      } else {
+        DesktopWebViewPlatform.registerWith();
+      }
+    }
+  }
+
   void _initializeCore() {
+    ensurePlatformInitialized();
+
     late final wf.PlatformWebViewControllerCreationParams params;
 
     if (wf.WebViewPlatform.instance is wfw.WebKitWebViewPlatform) {
